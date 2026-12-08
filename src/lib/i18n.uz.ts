@@ -144,6 +144,7 @@ export const UZ: Dict = {
     note: 'Bu so‘rov, to‘lov emas. Avval mavjudlik va yakuniy narx tasdiqlangan taklif — to‘lov faqat siz tasdiqlaganingizdan keyin.',
     errName: 'Ismingizni kiriting',
     errContact: 'Bog‘lanish uchun telefon yoki Telegram kiriting',
+    errSend: 'So‘rov yuborilmadi — aloqani tekshirib, qayta urinib ko‘ring.',
     perUnit: '/ dona',
     placedTitle: '{id} so‘rovi yaratildi',
     placedSub:

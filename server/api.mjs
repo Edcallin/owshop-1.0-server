@@ -1,4 +1,5 @@
 import { getDb, save, nextId, analyticsSummary, dayKey } from './db.mjs'
+import { notify } from './notify.mjs'
 import {
   hashPassword,
   verifyPassword,
@@ -77,6 +78,14 @@ const threadOf = (req, user) => {
   return clean(header, 60) || 'guest'
 }
 
+export function warnAboutDefaultPassword() {
+  if (process.env.NODE_ENV === 'production' && ADMIN_PASSWORD === 'OwT!2026#Shop-9xK4q') {
+    console.warn(
+      '[OWTOYS] ВНИМАНИЕ: используется пароль админки по умолчанию. Задайте OWTOYS_ADMIN_PASSWORD в .env',
+    )
+  }
+}
+
 export function adminPasswordReady() {
   const db = getDb()
   if (!db.adminPasswordHash) {
@@ -91,7 +100,21 @@ export async function handleApi(req, res, url) {
   const path = url.pathname.replace(/\/+$/, '') || '/api'
   const method = req.method
   const user = currentUser(req)
-  const ip = req.socket.remoteAddress || 'local'
+  const ip =
+    process.env.TRUST_PROXY === '1'
+      ? String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || req.socket.remoteAddress || 'local'
+      : req.socket.remoteAddress || 'local'
+
+  // Защита от CSRF: изменяющие запросы принимаем только со своего источника
+  if (method !== 'GET' && req.headers.origin) {
+    try {
+      if (new URL(req.headers.origin).host !== req.headers.host) {
+        throw new HttpError(403, 'Запрос с чужого источника отклонён')
+      }
+    } catch (err) {
+      if (err instanceof HttpError) throw err
+    }
+  }
 
   const body = async () => {
     const chunks = []
@@ -108,6 +131,17 @@ export async function handleApi(req, res, url) {
 
   // ── Служебное ────────────────────────────────────────────────────────────
   if (path === '/api/health') return json(res, 200, { ok: true, time: Date.now() })
+
+  if (path === '/api/ready') {
+    // Готовность: база читается и запись проходит
+    try {
+      db.__readyAt = Date.now()
+      save()
+      return json(res, 200, { ready: true })
+    } catch (err) {
+      return json(res, 503, { ready: false, error: String(err?.message ?? err) })
+    }
+  }
 
   // ── Авторизация покупателя ──────────────────────────────────────────────
   if (path === '/api/auth/register' && method === 'POST') {
@@ -291,6 +325,10 @@ export async function handleApi(req, res, url) {
     if (!order.buyer.name || !order.buyer.contact) throw new HttpError(400, 'Укажите имя и контакт')
     db.orders.push(order)
     save()
+    notify('Новый заказ', `${order.id} · ${order.buyer.name} · ${order.buyer.contact} · $${order.total.toFixed(2)}`, {
+      orderId: order.id,
+      total: order.total,
+    })
     return json(res, 201, { order })
   }
 
@@ -328,6 +366,7 @@ export async function handleApi(req, res, url) {
     }
     db.requests.push(request)
     save()
+    notify('Новая заявка на поиск', `${request.title || 'без названия'} · ${request.contact}`, { requestId: request.id })
     return json(res, 201, { request })
   }
 
@@ -397,6 +436,9 @@ export async function handleApi(req, res, url) {
     db.chat.push(message)
     if (db.chat.length > 20000) db.chat = db.chat.slice(-15000)
     save()
+    if (role === 'user') {
+      notify('Сообщение в чат', `${message.author || 'Гость'}: ${message.text.slice(0, 160)}`, { threadId })
+    }
     return json(res, 201, { message })
   }
 
@@ -414,6 +456,11 @@ export async function handleApi(req, res, url) {
   }
 
   // ── Пользователи (админка) ──────────────────────────────────────────────
+  if (path === '/api/admin/users' && method === 'GET') {
+    ensureAdmin(req)
+    return json(res, 200, { users: db.users.map(publicUser) })
+  }
+
   if (path === '/api/admin/users' && method === 'POST') {
     ensureAdmin(req)
     const b = await body()

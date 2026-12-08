@@ -1,0 +1,21 @@
+# /etc/systemd/system/owtoys.service
+[Unit]
+Description=OWTOYS shop
+After=network.target
+
+[Service]
+Type=simple
+User=owtoys
+WorkingDirectory=/opt/owtoys
+EnvironmentFile=/opt/owtoys/.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/owtoys
+
+[Install]
+WantedBy=multi-user.target

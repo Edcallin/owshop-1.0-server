@@ -14,6 +14,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
   const [contact, setContact] = useState('')
   const [error, setError] = useState('')
   const [placed, setPlaced] = useState<Order | null>(null)
+  const [busy, setBusy] = useState(false)
   const { t, tarr, lang } = useLang()
   const urgencyNames = tarr<string[]>('urgency')
   const catalog = useCatalog()
@@ -47,7 +48,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
   const buyerName = name.trim() || user?.name || ''
   const buyerContact = contact.trim() || user?.phone || user?.login || ''
 
-  const submit = () => {
+  const submit = async () => {
     if (!buyerName) return setError(t('cart.errName'))
     if (!buyerContact || buyerContact.length < 5) return setError(t('cart.errContact'))
     const order: Order = {
@@ -64,11 +65,17 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
       total,
       statusStep: 0,
     }
-    addOrder(order)
+    setBusy(true)
+    setError('')
+    const res = await addOrder(order)
+    setBusy(false)
+    if (!res.ok) {
+      setError(t('cart.errSend'))
+      return
+    }
     track('order', { revenue: total })
     setCart([])
-    setPlaced(order)
-    setError('')
+    setPlaced({ ...order, id: res.id ?? order.id })
   }
 
   const close = () => {
@@ -173,7 +180,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
               <label className="label mt-3" htmlFor="cart-contact">{t('cart.contact')}</label>
               <input id="cart-contact" className="field" value={contact} onChange={(e) => setContact(e.target.value)} placeholder={user ? user.phone || user.login : t('cart.contactPh')} />
               {error && <p className="mt-2 text-[12.5px] font-semibold text-rust" role="alert">{error}</p>}
-              <button onClick={submit} className="btn-lime mt-4 w-full">
+              <button onClick={() => void submit()} disabled={busy} className="btn-lime mt-4 w-full disabled:opacity-60">
                 {t('cart.submit', { total: fmt(total) })}
               </button>
               <p className="mt-2.5 text-[11px] leading-relaxed text-steel">

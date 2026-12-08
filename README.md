@@ -4,6 +4,20 @@
 зависимостей. Данные (каталог, заказы, заявки, пользователи, чат, аналитика) хранятся
 в базе на сервере, а не в браузере — их видят все посетители и админ.
 
+## Быстрый старт
+
+`ash
+pnpm install && pnpm build     # фронтенд
+cp .env.example .env           # пароль админки и настройки
+node server/index.mjs          # сайт и API на http://localhost:4000
+`
+
+Проверка после запуска: 
+ode scripts/smoke.mjs http://localhost:4000
+
+Документация: [DEPLOY.md](DEPLOY.md) — публикация на своём домене (VPS, Docker, Railway),
+[SELLING.md](SELLING.md) — как продавать, принимать заказы и оплату.
+
 ## Запуск
 
 ```bash

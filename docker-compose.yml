@@ -1,0 +1,18 @@
+services:
+  owtoys:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      NODE_ENV: production
+      OWTOYS_ADMIN_PASSWORD: ${OWTOYS_ADMIN_PASSWORD:?задайте пароль админки}
+      OWTOYS_DATA_DIR: /var/lib/owtoys
+      TRUST_PROXY: "1"
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes:
+      - owtoys-data:/var/lib/owtoys
+
+volumes:
+  owtoys-data:

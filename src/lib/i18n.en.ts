@@ -143,6 +143,7 @@ export const EN: Dict = {
     note: 'This is a request, not a payment. First you get an offer confirming availability and the final price — payment only after you approve it.',
     errName: 'Enter your name',
     errContact: 'Enter a phone or Telegram so we can reach you',
+    errSend: 'Could not send the request — check your connection and try again.',
     perUnit: '/ pc',
     placedTitle: 'Request {id} created',
     placedSub:

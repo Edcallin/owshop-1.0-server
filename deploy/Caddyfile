@@ -1,0 +1,5 @@
+# Caddy сам получает и обновляет сертификат
+owtoys.uz, www.owtoys.uz {
+    encode gzip
+    reverse_proxy 127.0.0.1:4000
+}

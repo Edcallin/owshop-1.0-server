@@ -138,9 +138,9 @@ export function useOrders(): Order[] {
 }
 
 /** Новый заказ: уходит на сервер, затем снимок обновляется. */
-export async function addOrder(o: Order): Promise<boolean> {
+export async function addOrder(o: Order): Promise<{ ok: boolean; id?: string }> {
   try {
-    await api('/orders', 'POST', {
+    const res = await api<{ order: { id: string } }>('/orders', 'POST', {
       items: o.lines.map((l) => ({
         productId: l.productId,
         name: l.name,
@@ -154,12 +154,11 @@ export async function addOrder(o: Order): Promise<boolean> {
       comment: '',
     })
     await refresh()
-    return true
+    return { ok: true, id: res.order?.id }
   } catch {
-    return false
+    return { ok: false }
   }
 }
-
 /** Админка: перевести заказ на другой этап доставки. */
 export async function setOrderStatus(id: string, step: number) {
   const safe = Math.max(0, Math.min(7, Math.round(step)))
