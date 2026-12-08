@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 96%;
+    --foreground: 229 28% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 229 28% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 229 28% 14%;
+    --primary: 229 53% 36%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 224 33% 94%;
+    --secondary-foreground: 229 28% 14%;
+    --muted: 224 33% 94%;
+    --muted-foreground: 229 12% 42%;
+    --accent: 89 66% 63%;
+    --accent-foreground: 232 49% 16%;
+    --destructive: 8 57% 44%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 20% 82%;
+    --input: 225 20% 82%;
+    --ring: 229 53% 36%;
+    --radius: 0.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+    }
+    .reveal.is-visible {
+      animation: fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    .card-in {
+      animation: fade-up 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+    .animate-float {
+      animation: float-y 6s ease-in-out infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer {
+      animation: none;
+    }
+  }
+
+  body {
+    @apply bg-mist text-ink font-body antialiased;
+  }
+
+  ::selection {
+    background: #a855f7;
+    color: #0b0b10;
+  }
+
+  section {
+    scroll-margin-top: 76px;
+  }
+}
+
+@layer components {
+  .shimmer {
+    background: linear-gradient(
+      120deg,
+      rgba(168, 85, 247, 0.22),
+      rgba(43, 58, 142, 0.3),
+      rgba(168, 85, 247, 0.12),
+      rgba(74, 59, 168, 0.28)
+    );
+    background-size: 300% 300%;
+    animation: shimmer 18s ease-in-out infinite;
+    mix-blend-mode: screen;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+  .kicker {
+    @apply font-body text-[11px] font-bold uppercase tracking-[0.3em] text-indigo;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-indigo px-5 py-3 text-[14px] font-bold text-white transition-all hover:bg-indigo-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-lime {
+    @apply inline-flex items-center justify-center gap-2 bg-lime px-5 py-3 text-[14px] font-bold text-deep transition-all hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field {
+    @apply w-full border border-[#C9CEDA] bg-white px-3.5 py-2.5 text-[14px] text-ink placeholder:text-steel/60 focus:border-indigo focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-[12px] font-bold uppercase tracking-wide text-steel;
+  }
+}

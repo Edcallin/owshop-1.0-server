@@ -1,0 +1,5 @@
+# Настройки pnpm (pnpm 11 читает их отсюда, а не из package.json).
+# esbuild в postinstall ставит нативный бинарник — разрешаем только ему,
+# остальные install-скрипты пакетов не запускаем.
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,151 @@
+{
+  "catalog": [
+    {
+      "id": "bear-400",
+      "top": true,
+      "name": "Виниловая фигура «Космо-Мишка» 400%",
+      "brand": "ToyZero Studio",
+      "category": "Арт-той",
+      "series": "Cosmo Series",
+      "size": "28 см · формат 400%",
+      "releaseAt": "окт 2026",
+      "packaging": "Коллекционная коробка, новое",
+      "limited": true,
+      "isNew": true,
+      "blurb": "Лимитированная серия 800 шт., глянцевый винил, индиговое напыление. Высота 28 см.",
+      "price": 95,
+      "weightKg": 1.2,
+      "dutyPct": 0,
+      "stock": "limited",
+      "dataQuality": "verified",
+      "image": "products/p1.jpg",
+      "source": {
+        "shop": "Flagship Store, Tmall",
+        "country": "Китай",
+        "capturedAt": "28.11.2026"
+      }
+    },
+    {
+      "id": "blindbox-pastel",
+      "name": "Блайнд-бокс «Пастельный монстрик»",
+      "brand": "Kawaii Lab",
+      "category": "Блайнд-бокс",
+      "series": "Pastel Monsters vol.2",
+      "size": "7–9 см",
+      "releaseAt": "сен 2026",
+      "packaging": "Запечатанный блайнд-бокс",
+      "limited": false,
+      "isNew": true,
+      "blurb": "Случайная фигурка из серии 12 + 2 секретных. Высота 7–9 см, ПВХ.",
+      "price": 18,
+      "weightKg": 0.15,
+      "dutyPct": 0,
+      "stock": "in_stock",
+      "dataQuality": "verified",
+      "image": "products/p2.jpg",
+      "source": {
+        "shop": "Official Store, Taobao",
+        "country": "Китай",
+        "capturedAt": "28.11.2026"
+      }
+    },
+    {
+      "id": "mecha-144",
+      "name": "Сборная модель мехи «Страж» 1/144",
+      "brand": "MechaWorks",
+      "category": "Модель",
+      "series": "Guardians Line",
+      "size": "1/144 · ~13 см в сборе",
+      "releaseAt": "авг 2026",
+      "packaging": "Коробка, новое",
+      "limited": false,
+      "blurb": "Детализированный кит, 214 деталей, подвижные суставы, декали в комплекте.",
+      "price": 42,
+      "weightKg": 0.6,
+      "dutyPct": 0,
+      "stock": "in_stock",
+      "dataQuality": "verified",
+      "image": "products/p3.jpg",
+      "source": {
+        "shop": "Hobby Mall, JD.com",
+        "country": "Китай",
+        "capturedAt": "27.11.2026"
+      }
+    },
+    {
+      "id": "plush-mohnatik",
+      "name": "Плюшевый брелок «Мохнатик»",
+      "brand": "Fluffy Gang",
+      "category": "Плюш",
+      "series": "Fluffy Gang S1",
+      "size": "12 см",
+      "releaseAt": "ноя 2026",
+      "packaging": "Фирменная бирка, новое",
+      "limited": true,
+      "isNew": true,
+      "blurb": "Вирусный брелок-монстрик с кольцом. Высота 12 см, гипоаллергенный плюш.",
+      "price": 24,
+      "weightKg": 0.1,
+      "dutyPct": 0,
+      "stock": "limited",
+      "dataQuality": "estimated",
+      "image": "products/p4.jpg",
+      "source": {
+        "shop": "Trend Toys, Taobao",
+        "country": "Китай",
+        "capturedAt": "26.11.2026"
+      }
+    },
+    {
+      "id": "statue-17",
+      "top": true,
+      "name": "Статуэтка «Танцующая с ветром» 1/7",
+      "brand": "Atelier Hana",
+      "category": "Статуэтка",
+      "series": "Wind Dancers",
+      "size": "1/7 · 24 см",
+      "releaseAt": "Q1 2027 · предзаказ",
+      "packaging": "Коллекционная коробка, новое",
+      "limited": true,
+      "blurb": "Премиальная резиновая статуэтка 24 см, ручная покраска, нумерованное основание.",
+      "price": 160,
+      "weightKg": 1.8,
+      "dutyPct": 0,
+      "stock": "preorder",
+      "dataQuality": "verified",
+      "image": "products/p5.jpg",
+      "source": {
+        "shop": "Official Store, AmiAmi CN",
+        "country": "Китай",
+        "capturedAt": "28.11.2026"
+      }
+    },
+    {
+      "id": "tin-robot",
+      "name": "Ретро робот «Жестянка-60»",
+      "brand": "Vintage Toy Co.",
+      "category": "Ретро",
+      "series": "Heritage 1962",
+      "size": "15 см",
+      "releaseAt": "реплика 2024",
+      "packaging": "Ретро-коробка, новое",
+      "limited": false,
+      "blurb": "Заводной жестяной робот по лицензионным формам 1962 года. Красный, 15 см.",
+      "price": 58,
+      "weightKg": 0.5,
+      "dutyPct": 0,
+      "stock": "in_stock",
+      "dataQuality": "estimated",
+      "image": "products/p6.jpg",
+      "source": {
+        "shop": "Retro Bay, Taobao",
+        "country": "Китай",
+        "capturedAt": "25.11.2026"
+      }
+    }
+  ],
+  "settings": {
+    "heroProductId": "",
+    "announcement": ""
+  }
+}
